@@ -8832,6 +8832,7 @@ declare abstract class PrintContainerBase extends VisualContainer {
     protected static readonly MARKER_CLASS = "rr-report-page-marker";
     private static readonly PRINT_INDICATOR_CLASS;
     protected static readonly PRINT_BACK_CLASS = "rr-print-back";
+    private static readonly PRINT_HTML_TRANSFORMERS;
     static readonly SCROLL_END = "onScrollEnd";
     traceMode: boolean;
     private _align;

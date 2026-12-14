@@ -1,6 +1,6 @@
 /** 
-* RealReport v1.11.38
-* commit 6170d42b
+* RealReport v1.11.39
+* commit 51ffe183
 
 * {@link https://real-report.com}
 * Copyright (C) 2013-2026 WooriTech Inc.
@@ -8,10 +8,10 @@
 */
 
 /** 
-* RealReport Core v1.11.38
+* RealReport Core v1.11.39
 * Copyright (C) 2013-2026 WooriTech Inc.
 * All Rights Reserved.
-* commit e171dbaff9500cad6b1adfbcc1ced57371cb037d
+* commit e0beb7dc37298b4e00888d21431edb5b8e51605a
 */
 type ConfigObject$2 = {
     [key: string]: any;
@@ -8718,6 +8718,7 @@ declare abstract class PrintContainerBase extends VisualContainer$1 {
     protected static readonly MARKER_CLASS = "rr-report-page-marker";
     private static readonly PRINT_INDICATOR_CLASS;
     protected static readonly PRINT_BACK_CLASS = "rr-print-back";
+    private static readonly PRINT_HTML_TRANSFORMERS;
     static readonly SCROLL_END = "onScrollEnd";
     traceMode: boolean;
     private _align;
