@@ -1,5 +1,5 @@
 /* 
-RealReport Designer v1.11.38
+RealReport Designer v1.11.39
 Copyright (C) 2013-2026 WooriTech Inc.
 All Rights Reserved.
 */
@@ -7,16 +7,17 @@ All Rights Reserved.
 
 /* Report Style */
 
-sup {
+/* 리포트 안에서만 적용한다. 전역으로 두면 호스트 페이지 첨자 스타일을 덮는다. #3020 */
+.rr-report-root sup {
   vertical-align: super;
 }
 
-sub {
+.rr-report-root sub {
   vertical-align: sub;
 }
 
-sub,
-sup {
+.rr-report-root sub,
+.rr-report-root sup {
   font-size: smaller;
   top: 0;
   line-height: normal;
@@ -54,10 +55,10 @@ sup {
 .rr-report-snipper-image {
   width: 64px;
   height: 64px;
-  animation: spin 1s linear infinite;
+  animation: rr-spin 1s linear infinite;
 }
 
-@keyframes spin {
+@keyframes rr-spin {
   to {
     transform: rotate(360deg);
   }
@@ -484,6 +485,19 @@ border: 1px dotted #00000020; */
   background-color: white;
 }
 
+/* 출력할 때 소수점 두께 표 선을 셀 내용 위에 그린다 (PrintFractionalBorder) */
+.rr-print-fraction-border {
+  position: relative;
+}
+
+.rr-print-fraction-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: var(--rr-print-border-shadow);
+  pointer-events: none;
+}
+
 .rr-page-break {
   margin-bottom: 20px;
   border: 1px solid gray;
@@ -633,12 +647,12 @@ border: 1px dotted #00000020; */
   width: 100%;
 }
 
-.qrcode-empty:before {
+.rr-qrcode-empty:before {
   content: "[QR]";
   white-space: nowrap;
 }
 
-.barcode-empty:before {
+.rr-barcode-empty:before {
   content: "[BARCODE]";
   white-space: nowrap;
 }
@@ -1371,7 +1385,7 @@ border-bottom: 1px solid #ccc; */
 }
 
 .rr-error-view-hide {
-  animation: fade-out 0.5s;
+  animation: rr-fade-out 0.5s;
   animation-fill-mode: forwards;
 }
 
@@ -1830,7 +1844,7 @@ td[data-elock="4"]:hover {
   opacity: 0.8;
 }
 
-@keyframes fade-out {
+@keyframes rr-fade-out {
   from {
     opacity: 1;
   }
@@ -1848,14 +1862,14 @@ td[data-elock="4"]:hover {
   background-position: center;
 }
 
-.folded {
+.rr-foldable-button.folded {
   background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDExVjE5TTEyIDE5TDE1IDE2TTEyIDE5TDkgMTZNOSA3SDEwTTE0IDdIMTVNMTkgN0gyME00IDdINSIgc3Ryb2tlPSIjM0YzRjNGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K");
   background-size: cover;
   width: 100px;
   height: 100px;
 }
 
-.unfolded {
+.rr-foldable-button.unfolded {
   background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDEzVjVNMTIgNUw5IDhNMTIgNUwxNSA4TTkgMTdIMTBNMTQgMTdIMTVNMTkgMTdIMjBNNCAxN0g1IiBzdHJva2U9IiMzRjNGM0YiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=");
   background-size: cover;
   width: 100px;
@@ -3500,11 +3514,11 @@ input[data-rrproperty]::-webkit-inner-spin-button {
 }
 
 .rp-error-view-hide {
-    animation: fade-out 0.5s;
+    animation: rp-fade-out 0.5s;
     animation-fill-mode: forwards;
 }
 
-@keyframes fade-out {
+@keyframes rp-fade-out {
     from {
         opacity: 1;
     }
@@ -4491,7 +4505,9 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   border-radius: 2px;
   border: none;
 }
-::placeholder {
+/* 디자이너 안에서만 적용한다. 전역으로 두면 호스트 페이지 입력창에도 걸린다. #3020 */
+.rrd-report-designer ::placeholder,
+.rp-root ::placeholder {
   color: #adb5bd;
   opacity: 1; /* Firefox */
 }
@@ -4906,7 +4922,7 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   height: 28px;
   z-index: 210;
 }
-.panel-header-button {
+.rrd-panel-header-button {
     padding-block-end: 1px;
     padding-block-start: 1px;
     padding-inline-end: 6px;
@@ -5711,21 +5727,21 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px,
     rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
 }
-/** 스크립트 패널 내부 */
-.ace-chrome {
+/** 스크립트 패널 내부 (호스트 페이지의 Ace 에디터에 걸리지 않도록 디자이너 안으로 한정) */
+.rrd-report-designer .ace-chrome {
   background-color: var(--rrd-primary-color-1);
 }
-.ace-chrome .ace_gutter,
-.ace_layer.ace_gutter-layer.ace_folding-enabled {
+.rrd-report-designer .ace-chrome .ace_gutter,
+.rrd-report-designer .ace_layer.ace_gutter-layer.ace_folding-enabled {
   background-color: var(--rrd-primary-color-5);
 }
-.ace-chrome .ace_gutter-active-line,
-.ace_layer.ace_gutter-layer.ace_folding-enabled
+.rrd-report-designer .ace-chrome .ace_gutter-active-line,
+.rrd-report-designer .ace_layer.ace_gutter-layer.ace_folding-enabled
   > .ace_gutter-cell.ace_gutter-active-line {
   background-color: var(--rrd-primary-color-7);
 }
-.ace-chrome .ace_marker-layer .ace_active-line,
-.ace_content > .ace_layer.ace_marker-layer > .ace_active-line {
+.rrd-report-designer .ace-chrome .ace_marker-layer .ace_active-line,
+.rrd-report-designer .ace_content > .ace_layer.ace_marker-layer > .ace_active-line {
   background-color: var(--rrd-primary-color-4);
 }
 .rrd-script-editor.ace_editor.ace_hidpi.ace-chrome {
@@ -5934,17 +5950,17 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   height: 5px;
 }
 
-.appear {
-  animation: fade-in 0.5s;
+.rrd-appear {
+  animation: rrd-fade-in 0.5s;
   animation-fill-mode: forwards;
   display: flex;
 }
-.disappear {
-  animation: fade-out 1s;
+.rrd-disappear {
+  animation: rrd-fade-out 1s;
   animation-fill-mode: forwards;
 }
 
-@keyframes menu-show {
+@keyframes rrd-menu-show {
   from {
     opacity: 0;
   }
@@ -5953,7 +5969,7 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   }
 }
 
-@keyframes fade-in {
+@keyframes rrd-fade-in {
   from {
     opacity: 0;
   }
@@ -5961,7 +5977,7 @@ input[data-rrproperty]::-webkit-inner-spin-button {
     opacity: 1;
   }
 }
-@keyframes fade-out {
+@keyframes rrd-fade-out {
   from {
     opacity: 1;
   }
@@ -5970,7 +5986,7 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   }
 }
 
-@keyframes show {
+@keyframes rrd-show {
   100% {
     opacity: 1;
     transform: none;
@@ -6066,7 +6082,7 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   opacity: 0;
   transform: rotateX(-90deg);
   transform-origin: top center;
-  animation: show 300ms 100ms cubic-bezier(0.38, 0.97, 0.56, 0.76) forwards;
+  animation: rrd-show 300ms 100ms cubic-bezier(0.38, 0.97, 0.56, 0.76) forwards;
 }
 
 /** simple data dialog */
@@ -7386,8 +7402,8 @@ input[data-rrproperty]::-webkit-inner-spin-button {
 .rr-image[data-empty] span::before,
 .rr-svg[data-empty] span:before, 
 .rr-sign[data-empty] span:before,
-.qrcode-empty:before,
-.barcode-empty:before {
+.rr-qrcode-empty:before,
+.rr-barcode-empty:before {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -7399,8 +7415,8 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   top: 0;
   right: 0;
 }
-.rr-content-box [data-design] .qrcode-empty::after,
-.rr-content-box [data-design] .barcode-empty::after {
+.rr-content-box [data-design] .rr-qrcode-empty::after,
+.rr-content-box [data-design] .rr-barcode-empty::after {
   content: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMTkiIHZpZXdCb3g9IjAgMCAyMCAxOSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTkuMTI3OTcgMy4xMzc2NkM5LjUxIDIuNDU2NjcgMTAuNDkwMiAyLjQ1NjY3IDEwLjg3MjMgMy4xMzc2NUwxNi40OTI2IDEzLjE1NjNDMTYuODY2NSAxMy44MjI4IDE2LjM4NDcgMTQuNjQ1NSAxNS42MjA0IDE0LjY0NTVINC4zNzk4QzMuNjE1NDggMTQuNjQ1NSAzLjEzMzcxIDEzLjgyMjggMy41MDc2NiAxMy4xNTYyTDkuMTI3OTcgMy4xMzc2NloiIGZpbGw9IiNGRkNEMDAiLz4KPGxpbmUgeDE9IjEwIiB5MT0iNi4zMzMwMSIgeDI9IjEwIiB5Mj0iMTEuMDgzIiBzdHJva2U9ImJsYWNrIi8+CjxjaXJjbGUgY3g9IjEwIiBjeT0iMTIuNSIgcj0iMC41IiBmaWxsPSJibGFjayIvPgo8L3N2Zz4K");
   position: absolute;
   top: 0;
@@ -7426,19 +7442,22 @@ input[data-rrproperty]::-webkit-inner-spin-button {
   outline: 2px solid var(--rrd-primary-color-8);
   border-radius: 3px;
 }
-/** 체크박스 */
-input[type="checkbox"]:not(.rrd-simple-data-preview-check) {
+/** 체크박스 (디자이너 안에서만. 전역으로 두면 호스트 페이지 체크박스가 사라진다. #3020) */
+.rrd-report-designer input[type="checkbox"]:not(.rrd-simple-data-preview-check),
+.rp-root input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
   background: none;
 }
-input[type="checkbox"]:focus {
+.rrd-report-designer input[type="checkbox"]:focus,
+.rp-root input[type="checkbox"]:focus {
   outline: none;
   border: none;
   background-color: transparent;
 }
-input[type="checkbox"]:checked {
+.rrd-report-designer input[type="checkbox"]:checked,
+.rp-root input[type="checkbox"]:checked {
   background: none;
 }
 
@@ -7652,7 +7671,7 @@ input[type="checkbox"]:checked {
     no-repeat center center;
   background-size: 13px;
 }
-menu:focus {
+.rrd-report-designer menu:focus {
   outline: none;
 }
 .json-expander {
